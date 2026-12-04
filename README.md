@@ -1,7 +1,10 @@
 <div align="center">
 
 <!-- Animated Monochrome Hero Banner -->
-<img src="./assets/banner.svg" width="100%" alt="Andres Teheran — Software Developer & Systems" />
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/banner-mobile.svg" />
+  <img src="./assets/banner.svg" width="100%" alt="Andres Teheran — Backend Systems and Applied Local AI" />
+</picture>
 
 <br/><br/>
 
@@ -15,7 +18,10 @@
 
 <!-- Animated Monochrome Typing Subtitle -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2600&pause=900&color=A1A1AA&center=true&vCenter=true&width=640&height=34&lines=Backend+Systems+%26+Applied+Local+AI;Arch+Linux+%2B+Hyprland+%2B+Fish+Shell;Zero-Cost+High-Performance+Architecture" alt="Typing status" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/subtitle-static.svg" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2600&pause=900&color=A1A1AA&center=true&vCenter=true&width=640&height=34&lines=Backend+Systems+%26+Applied+Local+AI;Arch+Linux+%2B+Hyprland+%2B+Fish+Shell;Zero-Cost+High-Performance+Architecture" alt="Backend Systems and Applied Local AI" />
+  </picture>
 </p>
 
 <img src="./assets/divider.svg" width="100%" alt="" />
@@ -43,58 +49,45 @@
   </tr>
 </table>
 
-<br/>
-
 ### `// FEATURED PROJECTS`
 
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="33.3%" align="left">PDF-Engine</th>
-      <th width="33.3%" align="left">freecode-zero</th>
-      <th width="33.3%" align="left">Mentia</th>
-    </tr>
-  </thead>
   <tbody>
     <tr>
       <td valign="top">
-        <p><strong>Hybrid Document &amp; OCR Engine</strong></p>
-        <p><code>&lt; 3.5s</code> &middot; <code>&lt; 4ms search</code> &middot; <code>$0 cloud</code></p>
-        <p>Dual-stream PyMuPDF + parallel OCR, spatial bounding-box search, and local Qwen 2.5 JSON extraction with guardrails.</p>
-        <p>
-          <img src="https://img.shields.io/badge/Python-18181b?style=flat-square&logo=python&logoColor=white" alt="Python" />
-          <img src="https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-          <img src="https://img.shields.io/badge/Ollama-18181b?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
-        </p>
-        <p><a href="https://github.com/4ndr3s-00/PDF-Engine"><strong>View Repository &rarr;</strong></a></p>
+        <strong>PDF-Engine</strong> &middot; Hybrid Document &amp; OCR Engine<br/>
+        <code>&lt; 3.5s</code> &middot; <code>&lt; 4ms search</code> &middot; <code>$0 cloud</code><br/>
+        Dual-stream PyMuPDF + parallel OCR, spatial bounding-box search, and local Qwen 2.5 JSON extraction with guardrails.<br/>
+        <img src="https://img.shields.io/badge/Python-18181b?style=flat-square&logo=python&logoColor=white" alt="Python" />
+        <img src="https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/Ollama-18181b?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" /><br/>
+        <a href="https://github.com/4ndr3s-00/PDF-Engine"><strong>View Repository &rarr;</strong></a>
       </td>
+    </tr>
+    <tr>
       <td valign="top">
-        <p><strong>OpenCode 100% Free Stack</strong></p>
-        <p><code>$0/mo</code> &middot; <code>Anti-429 Rotation</code></p>
-        <p>Multi-provider fallback across Zen, Google AI Studio, and OpenRouter with <code>zen-guard.ts</code> to kill retry loops.</p>
-        <p>
-          <img src="https://img.shields.io/badge/TypeScript-18181b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-          <img src="https://img.shields.io/badge/OpenCode-18181b?style=flat-square" alt="OpenCode" />
-          <img src="https://img.shields.io/badge/Shell-18181b?style=flat-square&logo=gnubash&logoColor=white" alt="Shell" />
-        </p>
-        <p><a href="https://github.com/4ndr3s-00/freecode-zero"><strong>View Repository &rarr;</strong></a></p>
+        <strong>freecode-zero</strong> &middot; OpenCode 100% Free Stack<br/>
+        <code>$0/mo</code> &middot; <code>Anti-429 Rotation</code><br/>
+        Multi-provider fallback across Zen, Google AI Studio, and OpenRouter with <code>zen-guard.ts</code> to kill retry loops.<br/>
+        <img src="https://img.shields.io/badge/TypeScript-18181b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/OpenCode-18181b?style=flat-square" alt="OpenCode" />
+        <img src="https://img.shields.io/badge/Shell-18181b?style=flat-square&logo=gnubash&logoColor=white" alt="Shell" /><br/>
+        <a href="https://github.com/4ndr3s-00/freecode-zero"><strong>View Repository &rarr;</strong></a>
       </td>
+    </tr>
+    <tr>
       <td valign="top">
-        <p><strong>Adaptive Learning Platform</strong></p>
-        <p><code>Rule-Based</code> &middot; <code>10x Faster</code></p>
-        <p>Diagnoses learner profiles and ranks pedagogical strategies via a deterministic, fully auditable scoring engine.</p>
-        <p>
-          <img src="https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-          <img src="https://img.shields.io/badge/PostgreSQL-18181b?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-          <img src="https://img.shields.io/badge/JavaScript-18181b?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" />
-        </p>
-        <p><a href="https://github.com/4ndr3s-00/mentia-learning-lab"><strong>View Repository &rarr;</strong></a></p>
+        <strong>Mentia</strong> &middot; Adaptive Learning Platform<br/>
+        <code>Rule-Based</code> &middot; <code>10x Faster</code><br/>
+        Diagnoses learner profiles and ranks pedagogical strategies via a deterministic, fully auditable scoring engine.<br/>
+        <img src="https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/PostgreSQL-18181b?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/JavaScript-18181b?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" /><br/>
+        <a href="https://github.com/4ndr3s-00/mentia-learning-lab"><strong>View Repository &rarr;</strong></a>
       </td>
     </tr>
   </tbody>
 </table>
-
-<br/>
 
 ### `// TECH STACK`
 
@@ -138,21 +131,16 @@
 
 </div>
 
-<br/>
-
 ### `// TELEMETRY`
 
 <p align="center">
-  <img height="170" alt="Profile Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=4ndr3s-00&theme=dark&bg_color=0d1117&border_color=30363d&title_color=ffffff&text_color=a3a3a3&icon_color=ffffff&chart_color=ffffff" />
-  &nbsp;
-  <img height="170" alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=4ndr3s-00&show_icons=true&bg_color=0d1117&border_color=30363d&title_color=ffffff&text_color=a3a3a3&icon_color=ffffff&include_all_commits=true&hide_rank=true" />
+  <img height="160" alt="Profile Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=4ndr3s-00&theme=dark&bg_color=0d1117&border_color=30363d&title_color=ffffff&text_color=a3a3a3&icon_color=ffffff&chart_color=ffffff" />
+  <img height="160" alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=4ndr3s-00&show_icons=true&bg_color=0d1117&border_color=30363d&title_color=ffffff&text_color=a3a3a3&icon_color=ffffff&include_all_commits=true&hide_rank=true" />
 </p>
 
 <p align="center">
   <img width="100%" alt="Contribution Activity Graph" src="https://github-readme-activity-graphkayan.vercel.app/graph?username=4ndr3s-00&bg_color=0d1117&color=a3a3a3&line=ffffff&point=ffffff&area=true&area_color=ffffff&hide_border=true" />
 </p>
-
-<br/>
 
 <div align="center">
 

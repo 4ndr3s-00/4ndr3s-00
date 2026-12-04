@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .scan { animation: scan 9s linear infinite; }
+      .status { animation: pulse 2.4s ease-in-out infinite; }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      .ring { animation: rotate 42s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .ring-reverse { animation: rotate 28s linear reverse infinite; transform-box: fill-box; transform-origin: center; }
+    }
+    @keyframes scan { to { transform: translateX(1440px); } }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+  </style>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#09090b"/>
@@ -38,31 +51,14 @@
     <rect width="1200" height="260" fill="url(#topGlow)"/>
 
     <!-- Subtle Horizontal Sweep -->
-    <rect x="-240" y="0" width="240" height="260" fill="url(#scanGrad)">
-      <animate attributeName="x" values="-240;1200" dur="9s" repeatCount="indefinite"/>
-    </rect>
+    <rect class="scan" x="-240" y="0" width="240" height="260" fill="url(#scanGrad)"/>
 
-    <!-- Animated Monochrome Waveforms (with initial d for static fallback) -->
-    <path d="M0 198 Q 180 172 360 196 T 720 190 T 1080 202 L 1200 194 L 1200 260 L 0 260 Z" fill="url(#waveFill)">
-      <animate attributeName="d" dur="14s" repeatCount="indefinite"
-        values="M0 198 Q 180 172 360 196 T 720 190 T 1080 202 L 1200 194 L 1200 260 L 0 260 Z;
-                M0 190 Q 180 212 360 186 T 720 204 T 1080 186 L 1200 198 L 1200 260 L 0 260 Z;
-                M0 198 Q 180 172 360 196 T 720 190 T 1080 202 L 1200 194 L 1200 260 L 0 260 Z"/>
-    </path>
+    <!-- Monochrome waveforms -->
+    <path d="M0 198 Q 180 172 360 196 T 720 190 T 1080 202 L 1200 194 L 1200 260 L 0 260 Z" fill="url(#waveFill)"/>
 
-    <path d="M0 206 Q 200 182 400 204 T 800 196 T 1200 206" stroke="#3f3f46" stroke-width="1" fill="none" opacity="0.75">
-      <animate attributeName="d" dur="11s" repeatCount="indefinite"
-        values="M0 206 Q 200 182 400 204 T 800 196 T 1200 206;
-                M0 196 Q 200 218 400 192 T 800 210 T 1200 196;
-                M0 206 Q 200 182 400 204 T 800 196 T 1200 206"/>
-    </path>
+    <path d="M0 206 Q 200 182 400 204 T 800 196 T 1200 206" stroke="#3f3f46" stroke-width="1" fill="none" opacity="0.75"/>
 
-    <path d="M0 220 Q 240 236 480 214 T 960 224 T 1200 216" stroke="#71717a" stroke-width="0.8" fill="none" opacity="0.45">
-      <animate attributeName="d" dur="16s" repeatCount="indefinite"
-        values="M0 220 Q 240 236 480 214 T 960 224 T 1200 216;
-                M0 214 Q 240 198 480 226 T 960 210 T 1200 222;
-                M0 220 Q 240 236 480 214 T 960 224 T 1200 216"/>
-    </path>
+    <path d="M0 220 Q 240 236 480 214 T 960 224 T 1200 216" stroke="#71717a" stroke-width="0.8" fill="none" opacity="0.45"/>
 
     <!-- Architectural Corner Brackets -->
     <path d="M18 32 L18 18 L32 18" stroke="#71717a" stroke-width="1.5"/>
@@ -72,9 +68,7 @@
 
     <!-- Status Pill -->
     <rect x="64" y="48" width="268" height="26" rx="13" fill="#141417" stroke="#27272a" stroke-width="1"/>
-    <circle cx="80" cy="61" r="3.5" fill="#ffffff">
-      <animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
+    <circle class="status" cx="80" cy="61" r="3.5" fill="#ffffff"/>
     <text x="93" y="65" fill="#a1a1aa" font-family="'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.1">SYS::ONLINE  //  RIWI · ARCH</text>
 
     <!-- Primary Title & Identity -->
@@ -86,35 +80,19 @@
     <!-- Terminal Prompt Line -->
     <text x="64" y="206" fill="#71717a" font-family="'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">$</text>
     <text x="82" y="206" fill="#e4e4e7" font-family="'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">./engine --stack="python · ts · ollama · hyprland"</text>
-    <rect x="506" y="193" width="8" height="16" rx="1" fill="#ffffff">
-      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/>
-    </rect>
+    <rect class="cursor" x="506" y="193" width="8" height="16" rx="1" fill="#ffffff"/>
 
     <!-- Right-Side Minimalist Systems Topology Lattice -->
     <g transform="translate(835, 34)">
       <!-- Subtle Rings -->
-      <circle cx="170" cy="96" r="82" stroke="#27272a" stroke-width="1" stroke-dasharray="4 6">
-        <animateTransform attributeName="transform" type="rotate" from="0 170 96" to="360 170 96" dur="42s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="170" cy="96" r="52" stroke="#27272a" stroke-width="1" stroke-dasharray="2 5">
-        <animateTransform attributeName="transform" type="rotate" from="360 170 96" to="0 170 96" dur="28s" repeatCount="indefinite"/>
-      </circle>
+      <circle class="ring" cx="170" cy="96" r="82" stroke="#27272a" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle class="ring-reverse" cx="170" cy="96" r="52" stroke="#27272a" stroke-width="1" stroke-dasharray="2 5"/>
 
       <!-- Graph Edges -->
       <path d="M 60 54 L 170 96 L 265 44" stroke="#3f3f46" stroke-width="1.2"/>
       <path d="M 52 142 L 170 96 L 272 146" stroke="#3f3f46" stroke-width="1.2"/>
       <path d="M 60 54 L 52 142 M 265 44 L 272 146 M 170 28 L 170 164" stroke="#27272a" stroke-width="1"/>
       <path d="M 60 54 L 170 28 L 265 44 M 52 142 L 170 164 L 272 146" stroke="#27272a" stroke-width="1"/>
-
-      <!-- Animated Signal Pulses Along Edges (hidden until SMIL runs) -->
-      <circle r="2.5" fill="#ffffff" opacity="0">
-        <animateMotion dur="4.2s" repeatCount="indefinite" path="M 60 54 L 170 96 L 265 44"/>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.2s" repeatCount="indefinite"/>
-      </circle>
-      <circle r="2.5" fill="#d4d4d8" opacity="0">
-        <animateMotion dur="5.5s" repeatCount="indefinite" path="M 272 146 L 170 96 L 52 142"/>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.5s" repeatCount="indefinite"/>
-      </circle>
 
       <!-- Outer Nodes -->
       <circle cx="60" cy="54" r="4" fill="#18181b" stroke="#a1a1aa" stroke-width="1.5"/>
@@ -125,10 +103,7 @@
       <circle cx="170" cy="164" r="3.5" fill="#18181b" stroke="#71717a" stroke-width="1.2"/>
 
       <!-- Central Hub Node -->
-      <circle cx="170" cy="96" r="14" fill="#18181b" stroke="#52525b" stroke-width="1">
-        <animate attributeName="r" values="12;19;12" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.7;0.15;0.7" dur="3.6s" repeatCount="indefinite"/>
-      </circle>
+      <circle cx="170" cy="96" r="14" fill="#18181b" stroke="#52525b" stroke-width="1"/>
       <circle cx="170" cy="96" r="6" fill="#ffffff"/>
     </g>
   </g>
